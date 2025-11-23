@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Egov66 Tokens</title>
+    <meta charset="utf-8">
+    <link rel="icon" href="icons/icon.png">
+  </head>
+  <body>
+    <h1>Получить токены</h1>
+    <pre id="tokenDisplay"></pre>
+    <img src="icons/icon.png" style="width: 128px; height: 128px;" alt="Icon" id="tokenIcon">
+    <script>
+      document.addEventListener('DOMContentLoaded', () => {
+        chrome.scripting.executeScript({
+          target: { tabId: chrome.tabs.TAB_ID },
+          function: getTokens
+        }, (result) => {
+          const tokens = result[0].result;
+          document.getElementById('tokenDisplay').textContent = 
+            `Refresh Token: ${tokens.refreshToken}\nAccess Token: ${tokens.accessToken}\nStudent ID: ${tokens.studentId}`;
+        });
+      });
+    </script>
+  </body>
+</html>

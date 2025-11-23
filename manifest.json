@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "EGOV 66 Токены",
+  "version": "2.2",
+  "permissions": ["storage", "activeTab", "clipboardWrite"],
+  "content_scripts": [
+    {
+      "matches": ["https://dnevnik.egov66.ru/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  }
+}
